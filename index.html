@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện tập Từ vựng & Ngữ pháp THCS - Format Hải Phòng</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+    <!-- Header cố định -->
+    <header class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="bg-yellow-400 text-emerald-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
+                        🎓 Học Viện Minh Châu
+                    </span>
+                    <a href="tel:0976311398" class="text-xs font-bold text-yellow-200 hover:text-white transition flex items-center gap-1">
+                        <span>📞</span> Hotline: 0976.311.398
+                    </a>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight">ÔN THI VÀO 10 - HẢI PHÒNG</h1>
+                <p class="text-emerald-100 text-xs sm:text-sm">Chuyên đề Từ vựng & Ngữ pháp THCS (20 đề x 20 câu = 400 câu)</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="student-badge" class="hidden bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-lg text-sm font-medium border border-white/20">
+                    👤 <span id="display-name" class="font-bold text-yellow-300"></span>
+                </div>
+                <div id="timer-badge" class="hidden bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-lg text-sm font-bold border border-white/30 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="timer-display">15:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Hộp thông báo tùy chỉnh -->
+        <div id="toast-message" class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span id="toast-text">Vui lòng điền thông tin!</span>
+        </div>
+
+        <!-- Màn hình 1: Nhập tên học sinh -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 max-w-xl mx-auto mt-4">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
+                    <span>🎓</span> HỌC VIỆN MINH CHÂU • Hotline: 0976.311.398
+                </div>
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                    📝
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">Bắt đầu làm bài</h2>
+                <p class="text-slate-500 mt-2 text-sm">Gồm 400 câu hỏi (20 đề x 20 câu) trắc nghiệm Từ vựng, Cụm động từ, Thành ngữ & Ngữ pháp trọng tâm THCS (lớp 6–9) bao trùm mọi chuyên đề thi vào 10 Hải Phòng.</p>
+            </div>
+
+            <form id="start-form" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên học sinh <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" required>
+                </div>
+                <div>
+                    <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Lớp / Trường (Không bắt buộc)</label>
+                    <input type="text" id="student-class" placeholder="Ví dụ: 9A1 - THCS Lê Lợi" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                </div>
+                <div>
+                    <label for="set-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Chọn đề luyện tập (20 câu / đề)</label>
+                    <select id="set-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition bg-white font-medium text-slate-800">
+                        <option value="1">Đề 1: Câu 1–20 (20 câu • 15 phút)</option>
+                        <option value="2">Đề 2: Câu 21–40 (20 câu • 15 phút)</option>
+                        <option value="3">Đề 3: Câu 41–60 (20 câu • 15 phút)</option>
+                        <option value="4">Đề 4: Câu 61–80 (20 câu • 15 phút)</option>
+                        <option value="5">Đề 5: Câu 81–100 (20 câu • 15 phút)</option>
+                        <option value="6">Đề 6: Câu 101–120 (20 câu • 15 phút)</option>
+                        <option value="7">Đề 7: Câu 121–140 (20 câu • 15 phút)</option>
+                        <option value="8">Đề 8: Câu 141–160 (20 câu • 15 phút)</option>
+                        <option value="9">Đề 9: Câu 161–180 (20 câu • 15 phút)</option>
+                        <option value="10">Đề 10: Câu 181–200 (20 câu • 15 phút)</option>
+                        <option value="11">Đề 11: Câu 201–220 (20 câu • 15 phút)</option>
+                        <option value="12">Đề 12: Câu 221–240 (20 câu • 15 phút)</option>
+                        <option value="13">Đề 13: Câu 241–260 (20 câu • 15 phút)</option>
+                        <option value="14">Đề 14: Câu 261–280 (20 câu • 15 phút)</option>
+                        <option value="15">Đề 15: Câu 281–300 (20 câu • 15 phút)</option>
+                        <option value="16">Đề 16: Câu 301–320 (20 câu • 15 phút)</option>
+                        <option value="17">Đề 17: Câu 321–340 (20 câu • 15 phút)</option>
+                        <option value="18">Đề 18: Câu 341–360 (20 câu • 15 phút)</option>
+                        <option value="19">Đề 19: Câu 361–380 (20 câu • 15 phút)</option>
+                        <option value="20">Đề 20: Câu 381–400 (20 câu mới - Tổng hợp chuyên đề • 15 phút)</option>
+                        <option value="all">Làm tổng hợp cả 20 đề (400 câu • 300 phút)</option>
+                    </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tùy chọn làm bài</p>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="shuffle-toggle" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500" checked>
+                        <span>Xáo trộn ngẫu nhiên thứ tự câu hỏi & đáp án (A, B, C, D)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="timer-toggle" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500" checked>
+                        <span>Bật đồng hồ đếm ngược tự động theo số câu</span>
+                    </label>
+                </div>
+                <button type="submit" id="start-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] mt-2">
+                    Bắt đầu làm bài
+                </button>
+                <button type="button" id="export-word-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                    <span>📄</span> Tải file Word (.doc) - 20 đề (400 câu + Đáp án chi tiết)
+                </button>
+            </form>
+        </section>
+
+        <!-- Màn hình 2: Làm bài & Kết quả -->
+        <section id="quiz-screen" class="hidden space-y-6">
+            <div id="result-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-500 p-6 sm:p-8 text-center">
+                <p class="text-sm font-semibold uppercase tracking-wider text-emerald-600 mb-1">Kết quả bài làm</p>
+                <h2 id="result-student-info" class="text-xl sm:text-2xl font-bold text-slate-800 mb-4"></h2>
+
+                <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-emerald-50 border-4 border-emerald-500 mb-4">
+                    <div>
+                        <span id="score-number" class="text-4xl font-extrabold text-emerald-700">0</span>
+                        <span class="text-xl font-bold text-slate-400">/10</span>
+                    </div>
+                </div>
+
+                <p id="score-detail" class="text-slate-600 font-medium mb-2"></p>
+                <p id="score-comment" class="text-sm font-semibold text-teal-800 bg-teal-50 inline-block px-4 py-1.5 rounded-full mb-6"></p>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="retry-btn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl shadow transition">
+                        Làm lại bài này
+                    </button>
+                    <button id="new-student-btn" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-6 py-2.5 rounded-xl shadow-sm transition">
+                        Đổi tên học sinh
+                    </button>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Lọc xem lại bài làm</p>
+                    <div class="inline-flex flex-wrap justify-center gap-2">
+                        <button type="button" data-filter="all" class="filter-btn bg-emerald-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm transition">
+                            Tất cả (<span id="filter-count-all">20</span>)
+                        </button>
+                        <button type="button" data-filter="wrong" class="filter-btn bg-slate-100 hover:bg-red-50 text-red-600 border border-red-200 px-4 py-1.5 rounded-full text-sm font-semibold transition">
+                            Câu làm sai (<span id="filter-count-wrong">0</span>)
+                        </button>
+                        <button type="button" data-filter="correct" class="filter-btn bg-slate-100 hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-4 py-1.5 rounded-full text-sm font-semibold transition">
+                            Câu làm đúng (<span id="filter-count-correct">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- Nút nộp bài -->
+            <div id="submit-container" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 sticky bottom-4 z-20">
+                <div class="text-sm font-medium text-slate-600">
+                    Đã trả lời: <span id="answered-count" class="font-bold text-emerald-700">0</span> / <span id="total-questions-count">20</span> câu
+                </div>
+                <button id="submit-btn" type="button" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.98]">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto space-y-1">
+        <p class="font-bold text-emerald-800 text-sm">HỌC VIỆN MINH CHÂU</p>
+        <p>Hotline tư vấn & hỗ trợ: <a href="tel:0976311398" class="font-bold text-emerald-700 hover:underline">0976.311.398</a></p>
+        <p class="text-slate-400">Bộ đề ôn thi tuyển sinh vào lớp 10 Hải Phòng - Chuyên đề Từ vựng & Ngữ pháp THCS</p>
+    </footer>
+
+    <script>
+        // Gắn sự kiện xuất file Word sau khi trang tải xong
+        const exportWordBtn = document.getElementById('export-word-btn');
+        if (exportWordBtn) {
+            exportWordBtn.addEventListener('click', exportToWord);
+        }
+
+        function exportToWord() {
+            if (typeof quizData === 'undefined' || !quizData.length) {
+                showToast("Không tìm thấy dữ liệu câu hỏi để xuất file!");
+                return;
+            }
+
+            let questionsHtml = "";
+            let answersHtml = "";
+            const totalSets = Math.ceil(quizData.length / 20);
+
+            for (let s = 0; s < totalSets; s++) {
+                const startIdx = s * 20;
+                const endIdx = Math.min(startIdx + 20, quizData.length);
+                const list = quizData.slice(startIdx, endIdx);
+                const setNum = s + 1;
+
+                questionsHtml += `<h2 style="color:#065f46; border-bottom:2px solid #065f46; padding-bottom:4px; margin-top:20px; font-size:14pt;">ĐỀ ${setNum}: CÂU ${startIdx + 1} – ${endIdx} (${list.length} câu)</h2>`;
+                answersHtml += `<h3 style="color:#065f46; margin-top:16px; margin-bottom:6px; font-size:12pt;">ĐỀ ${setNum}: CÂU ${startIdx + 1} – ${endIdx}</h3>`;
+                answersHtml += `<table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:11pt;">
+                    <tr style="background-color:#e2e8f0;">
+                        <th style="border:1px solid #94a3b8; padding:6px; width:8%;">Câu</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; width:10%;">Đáp án</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; width:22%;">Chuyên đề</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; text-align:left;">Giải thích chi tiết</th>
+                    </tr>`;
+
+                list.forEach((item, idx) => {
+                    const num = startIdx + idx + 1;
+                    const opts = item.options.map(o => `<b>${o.label}.</b> ${o.text}`);
+
+                    questionsHtml += `
+                        <div style="margin-bottom:10px; font-size:11.5pt; line-height:1.4;">
+                            <p style="margin:4px 0;"><b>Câu ${num}</b> <i>(${item.topic || 'Ngữ pháp'})</i>: ${item.question}</p>
+                            <table style="width:100%; border:none; border-collapse:collapse; font-size:11.5pt;">
+                                <tr>
+                                    <td style="width:25%; padding:2px 4px; border:none;">${opts[0] || ""}</td>
+                                    <td style="width:25%; padding:2px 4px; border:none;">${opts[1] || ""}</td>
+                                    <td style="width:25%; padding:2px 4px; border:none;">${opts[2] || ""}</td>
+                                    <td style="width:25%; padding:2px 4px; border:none;">${opts[3] || ""}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    `;
+
+                    answersHtml += `
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:bold;">${num}</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:bold; color:#047857;">${item.correct}</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${item.topic || 'Ngữ pháp'}</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px;">${item.explanation}</td>
+                        </tr>
+                    `;
+                });
+
+                answersHtml += `</table>`;
+            }
+
+            const docContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>Trọn bộ 400 câu Từ vựng & Ngữ pháp THCS - Hải Phòng</title>
+                    <style>
+                        body { font-family: "Times New Roman", serif; color: #000; }
+                        @page { size: A4; margin: 1.8cm 1.5cm; }
+                        .page-break { page-break-before: always; }
+                    </style>
+                </head>
+                <body>
+                    <div style="text-align:center; margin-bottom:20px; border-bottom:3px double #065f46; padding-bottom:12px;">
+                        <p style="margin:0; font-size:12pt; font-weight:bold; color:#047857; text-transform:uppercase;">HỌC VIỆN MINH CHÂU – HOTLINE: 0976.311.398</p>
+                        <p style="margin:4px 0 0 0; font-size:13pt; font-weight:bold; color:#334155;">BỘ ĐỀ ÔN THI TUYỂN SINH VÀO LỚP 10 – HẢI PHÒNG</p>
+                        <h1 style="margin:6px 0; font-size:18pt; color:#065f46; text-transform:uppercase;">CHUYÊN ĐỀ TỪ VỰNG & NGỮ PHÁP THCS (LỚP 6–9)</h1>
+                        <p style="margin:0; font-size:12pt; font-style:italic;">Trọn bộ ${totalSets} đề (${quizData.length} câu trắc nghiệm kèm đáp án & giải thích chi tiết)</p>
+                    </div>
+                    ${questionsHtml}
+                    <div class="page-break"></div>
+                    <div style="text-align:center; margin-bottom:16px; border-bottom:2px solid #047857; padding-bottom:8px;">
+                        <h1 style="margin:0; font-size:16pt; color:#047857; text-transform:uppercase;">ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (${totalSets} ĐỀ - ${quizData.length} CÂU)</h1>
+                    </div>
+                    ${answersHtml}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '400_cau_tu_vung_ngu_phap_Hai_Phong.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
